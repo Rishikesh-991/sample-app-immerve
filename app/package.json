@@ -1,0 +1,14 @@
+{
+  "name": "immverse-app",
+  "version": "1.0.0",
+  "description": "Sample Node.js App",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "Rishikesh Kourav",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

@@ -1,0 +1,30 @@
+pipeline {
+  agent any
+
+  stages {
+    stage('Checkout') {
+      steps {
+        git 'https://github.com/Rishikesh-991/sample-app-immerve.git'
+      }
+    }
+
+    stage('Build Docker Image') {
+      steps {
+        sh 'docker build -t rishikesh991/immverse-app .'
+      }
+    }
+
+    stage('Push Image') {
+      steps {
+        sh 'docker push rishikesh991/immverse-app:latest'
+      }
+    }
+
+    stage('Deploy to K8s') {
+      steps {
+        sh 'kubectl apply -f k8s-menifest/deployment.yml'
+        sh 'kubectl apply -f k8s-menifest/service.yml'
+      }
+    }
+  }
+}
